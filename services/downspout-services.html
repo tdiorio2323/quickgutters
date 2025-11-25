@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Downspout Services | Quick Gutters | Providence, RI</title>
+    <meta name="description" content="Professional downspout installation, repair, and drainage solutions in Providence, RI. Protect your foundation with proper water management.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --midnight: #0a1628;
+            --steel: #1e3a5f;
+            --rain: #4a90b8;
+            --storm: #2d5a7b;
+            --silver: #c8d4e0;
+            --white: #ffffff;
+            --copper: #b87333;
+            --copper-light: #d4956a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--midnight);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 22, 40, 0.98);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 3px;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--copper);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--silver);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .nav-cta {
+            background: var(--copper);
+            color: var(--white);
+            padding: 0.875rem 2rem;
+            border: none;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .nav-cta:hover {
+            background: var(--copper-light);
+        }
+
+        /* Page Hero */
+        .page-hero {
+            padding: 10rem 4rem 5rem;
+            background: linear-gradient(135deg, rgba(10, 22, 40, 0.95) 0%, rgba(30, 58, 95, 0.8) 100%);
+            position: relative;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            pointer-events: none;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: var(--silver);
+            margin-bottom: 1.5rem;
+        }
+
+        .breadcrumb a {
+            color: var(--rain);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--copper);
+        }
+
+        .page-hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            letter-spacing: 3px;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-hero h1 span {
+            color: var(--copper);
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--silver);
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .hero-feature::before {
+            content: '✓';
+            color: var(--copper);
+            font-weight: bold;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .btn-primary {
+            background: var(--copper);
+            color: var(--white);
+            padding: 1.25rem 2.5rem;
+            border: none;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--copper-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(184, 115, 51, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 1.25rem 2.5rem;
+            border: 2px solid var(--silver);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--midnight);
+        }
+
+        .hero-image {
+            background: linear-gradient(145deg, rgba(30, 58, 95, 0.5), rgba(10, 22, 40, 0.8));
+            border: 1px solid rgba(74, 144, 184, 0.3);
+            aspect-ratio: 4/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            position: relative;
+        }
+
+        .hero-image::after {
+            content: 'PROPER DRAINAGE';
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            color: var(--copper);
+        }
+
+        /* Content Sections */
+        .content-section {
+            padding: 6rem 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--copper);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+        }
+
+        /* Why Downspouts Matter */
+        .why-section {
+            background: var(--steel);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+
+        .why-content p {
+            color: var(--silver);
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .damage-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .damage-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            background: rgba(201, 48, 44, 0.15);
+            border-left: 4px solid #c9302c;
+        }
+
+        .damage-item span {
+            font-size: 1.5rem;
+        }
+
+        .why-visual {
+            background: linear-gradient(145deg, rgba(30, 58, 95, 0.4), rgba(10, 22, 40, 0.8));
+            border: 1px solid rgba(74, 144, 184, 0.2);
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .water-flow {
+            font-size: 6rem;
+            margin-bottom: 2rem;
+        }
+
+        .flow-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .flow-stat {
+            padding: 1.5rem;
+            background: rgba(10, 22, 40, 0.5);
+        }
+
+        .flow-stat .number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            color: var(--copper);
+            line-height: 1;
+        }
+
+        .flow-stat .label {
+            font-size: 0.85rem;
+            color: var(--silver);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Services Grid */
+        .services-section {
+            background: var(--midnight);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: linear-gradient(145deg, rgba(30, 58, 95, 0.4), rgba(10, 22, 40, 0.8));
+            border: 1px solid rgba(74, 144, 184, 0.2);
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            border-color: var(--copper);
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--silver);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-includes {
+            list-style: none;
+        }
+
+        .service-includes li {
+            padding: 0.4rem 0;
+            color: var(--silver);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .service-includes li::before {
+            content: '→';
+            color: var(--copper);
+        }
+
+        /* Drainage Solutions */
+        .drainage-section {
+            background: linear-gradient(180deg, var(--steel) 0%, var(--midnight) 100%);
+        }
+
+        .drainage-intro {
+            color: var(--silver);
+            font-size: 1.15rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin-bottom: 3rem;
+        }
+
+        .drainage-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .drainage-option {
+            background: rgba(10, 22, 40, 0.5);
+            border: 1px solid rgba(74, 144, 184, 0.2);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .drainage-option:hover {
+            border-color: var(--copper);
+        }
+
+        .drainage-visual {
+            height: 150px;
+            background: rgba(30, 58, 95, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .drainage-content {
+            padding: 2rem;
+        }
+
+        .drainage-option h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.35rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.75rem;
+        }
+
+        .drainage-option p {
+            color: var(--silver);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .drainage-option .best-for {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(74, 144, 184, 0.2);
+            font-size: 0.85rem;
+        }
+
+        .drainage-option .best-for strong {
+            color: var(--copper);
+        }
+
+        /* Signs Section */
+        .signs-section {
+            background: var(--midnight);
+        }
+
+        .signs-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .sign-card {
+            background: rgba(30, 58, 95, 0.2);
+            border: 1px solid rgba(74, 144, 184, 0.1);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .sign-card:hover {
+            border-color: var(--copper);
+        }
+
+        .sign-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .sign-card h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+        }
+
+        .sign-card p {
+            color: var(--silver);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Pricing */
+        .pricing-section {
+            background: var(--steel);
+        }
+
+        .pricing-intro {
+            color: var(--silver);
+            font-size: 1.15rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin-bottom: 3rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            background: rgba(10, 22, 40, 0.5);
+            border: 1px solid rgba(74, 144, 184, 0.2);
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .pricing-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-card .price {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            color: var(--copper);
+        }
+
+        .pricing-card .price span {
+            font-size: 1rem;
+            color: var(--silver);
+        }
+
+        .pricing-card .note {
+            font-size: 0.85rem;
+            color: var(--silver);
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            text-align: left;
+        }
+
+        .pricing-card li {
+            padding: 0.5rem 0;
+            color: var(--silver);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .pricing-card li::before {
+            content: '✓';
+            color: var(--copper);
+        }
+
+        /* FAQ */
+        .faq-section {
+            background: var(--midnight);
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .faq-item {
+            background: rgba(30, 58, 95, 0.2);
+            border: 1px solid rgba(74, 144, 184, 0.1);
+            padding: 2rem;
+        }
+
+        .faq-item h4 {
+            font-size: 1.15rem;
+            margin-bottom: 1rem;
+        }
+
+        .faq-item p {
+            color: var(--silver);
+            line-height: 1.7;
+        }
+
+        /* Related Services */
+        .related-services {
+            padding: 6rem 4rem;
+            background: var(--steel);
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 3rem auto 0;
+        }
+
+        .related-card {
+            background: linear-gradient(145deg, rgba(30, 58, 95, 0.4), rgba(10, 22, 40, 0.8));
+            border: 1px solid rgba(74, 144, 184, 0.2);
+            padding: 2.5rem 2rem;
+            text-decoration: none;
+            color: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .related-card:hover {
+            border-color: var(--copper);
+            transform: translateY(-5px);
+        }
+
+        .related-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .related-card p {
+            color: var(--silver);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .related-card .link {
+            color: var(--copper);
+            font-weight: 600;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 4rem;
+            background: linear-gradient(135deg, var(--midnight) 0%, var(--steel) 100%);
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            color: var(--silver);
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--steel);
+            padding: 4rem;
+            text-align: center;
+        }
+
+        footer .logo {
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--silver);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--copper);
+        }
+
+        .footer-bottom {
+            color: var(--silver);
+            font-size: 0.9rem;
+        }
+
+        /* Mobile */
+        @media (max-width: 1024px) {
+            nav {
+                padding: 1.25rem 2rem;
+            }
+
+            .nav-links, .nav-cta {
+                display: none;
+            }
+
+            .page-hero {
+                padding: 8rem 2rem 4rem;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                display: none;
+            }
+
+            .content-section {
+                padding: 4rem 2rem;
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid,
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .drainage-options,
+            .pricing-grid,
+            .related-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .signs-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-features {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .signs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .flow-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="/" class="logo">
+            <div class="logo-icon">Q</div>
+            QUICK GUTTERS
+        </a>
+        <ul class="nav-links">
+            <li><a href="/#services">Services</a></li>
+            <li><a href="/#why-us">Why Us</a></li>
+            <li><a href="/#testimonials">Reviews</a></li>
+            <li><a href="/#contact">Contact</a></li>
+        </ul>
+        <a href="tel:4015551234" class="nav-cta">Call (401) 555-1234</a>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="breadcrumb">
+                    <a href="/">Home</a> / <a href="/#services">Services</a> / Downspout Services
+                </div>
+                <h1><span>DOWNSPOUT</span> SERVICES</h1>
+                <p class="hero-description">Your gutters are only as good as your downspouts. We install, repair, and extend downspouts to move water safely away from your foundation.</p>
+                <div class="hero-features">
+                    <div class="hero-feature">Installation & replacement</div>
+                    <div class="hero-feature">Extensions & redirects</div>
+                    <div class="hero-feature">Underground drainage</div>
+                    <div class="hero-feature">Clog clearing</div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="/#contact" class="btn-primary">Get Free Estimate</a>
+                    <a href="tel:4015551234" class="btn-secondary">Call Now</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                ⬇️
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Downspouts Matter -->
+    <section class="why-section">
+        <div class="content-section">
+            <div class="why-grid">
+                <div class="why-content">
+                    <div class="section-label">Why It Matters</div>
+                    <h2 class="section-title">THE FOUNDATION CONNECTION</h2>
+                    <p>Downspouts are your home's primary defense against foundation damage. A single inch of rain on a 1,500 sq ft roof produces nearly 1,000 gallons of water. Without proper downspout drainage, that water ends up right next to your foundation.</p>
+                    <p>Poor downspout drainage leads to:</p>
+                    <div class="damage-list">
+                        <div class="damage-item">
+                            <span>🏠</span>
+                            Foundation cracks and settling
+                        </div>
+                        <div class="damage-item">
+                            <span>💧</span>
+                            Basement flooding and moisture
+                        </div>
+                        <div class="damage-item">
+                            <span>🌱</span>
+                            Landscape erosion and plant damage
+                        </div>
+                        <div class="damage-item">
+                            <span>🧱</span>
+                            Siding and masonry staining
+                        </div>
+                    </div>
+                </div>
+                <div class="why-visual">
+                    <div class="water-flow">🌧️</div>
+                    <div class="flow-stats">
+                        <div class="flow-stat">
+                            <div class="number">1,000</div>
+                            <div class="label">Gallons per inch of rain</div>
+                        </div>
+                        <div class="flow-stat">
+                            <div class="number">6+ ft</div>
+                            <div class="label">Recommended distance from foundation</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services-section">
+        <div class="content-section">
+            <div class="section-label">What We Do</div>
+            <h2 class="section-title">DOWNSPOUT SERVICES</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>DOWNSPOUT INSTALLATION</h3>
+                    <p>New downspout installation matched to your existing gutter system. We ensure proper sizing and placement for optimal water flow.</p>
+                    <ul class="service-includes">
+                        <li>Sizing assessment</li>
+                        <li>Color matching</li>
+                        <li>Proper mounting</li>
+                        <li>Flow testing</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔩</div>
+                    <h3>DOWNSPOUT REPAIR</h3>
+                    <p>Fix crushed, disconnected, or leaking downspouts. We repair or replace damaged sections to restore proper function.</p>
+                    <ul class="service-includes">
+                        <li>Seam repair</li>
+                        <li>Section replacement</li>
+                        <li>Bracket re-securing</li>
+                        <li>Elbow replacement</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">➡️</div>
+                    <h3>EXTENSIONS & REDIRECTS</h3>
+                    <p>Extend downspouts to move water further from your foundation. Various extension options to suit your property.</p>
+                    <ul class="service-includes">
+                        <li>Standard extensions</li>
+                        <li>Flexible extensions</li>
+                        <li>Splash blocks</li>
+                        <li>Decorative options</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🚿</div>
+                    <h3>CLOG CLEARING</h3>
+                    <p>Clear stubborn downspout clogs that won't flush with regular cleaning. We use professional tools to restore flow.</p>
+                    <ul class="service-includes">
+                        <li>Debris removal</li>
+                        <li>High-pressure flushing</li>
+                        <li>Strainer installation</li>
+                        <li>Clog prevention tips</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Drainage Solutions -->
+    <section class="drainage-section">
+        <div class="content-section">
+            <div class="section-label">Drainage Options</div>
+            <h2 class="section-title">DRAINAGE SOLUTIONS</h2>
+            <p class="drainage-intro">Different properties need different solutions. Here are the main options for directing water away from your foundation:</p>
+            
+            <div class="drainage-options">
+                <div class="drainage-option">
+                    <div class="drainage-visual">📏</div>
+                    <div class="drainage-content">
+                        <h3>ABOVE-GROUND EXTENSIONS</h3>
+                        <p>Simple, affordable extensions that carry water 4-6 feet from the foundation. Easy to install and maintain.</p>
+                        <div class="best-for"><strong>Best for:</strong> Properties with good natural drainage and adequate lawn space.</div>
+                    </div>
+                </div>
+                <div class="drainage-option">
+                    <div class="drainage-visual">🕳️</div>
+                    <div class="drainage-content">
+                        <h3>UNDERGROUND DRAINAGE</h3>
+                        <p>Buried PVC pipes carry water 10-20+ feet away, discharging to a safe location. Invisible once installed.</p>
+                        <div class="best-for"><strong>Best for:</strong> Properties with limited space or where aesthetics matter.</div>
+                    </div>
+                </div>
+                <div class="drainage-option">
+                    <div class="drainage-visual">🌀</div>
+                    <div class="drainage-content">
+                        <h3>DRY WELLS</h3>
+                        <p>Underground collection chambers that allow water to slowly percolate into the soil away from your foundation.</p>
+                        <div class="best-for"><strong>Best for:</strong> Properties with poor surface drainage or no good discharge point.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Warning Signs -->
+    <section class="signs-section">
+        <div class="content-section">
+            <div class="section-label">Warning Signs</div>
+            <h2 class="section-title">SIGNS YOU NEED DOWNSPOUT SERVICE</h2>
+            <div class="signs-grid">
+                <div class="sign-card">
+                    <div class="sign-icon">💦</div>
+                    <h4>WATER POOLING</h4>
+                    <p>Puddles forming near your foundation after rain</p>
+                </div>
+                <div class="sign-card">
+                    <div class="sign-icon">🌊</div>
+                    <h4>OVERFLOW</h4>
+                    <p>Water spilling from gutter-downspout connection</p>
+                </div>
+                <div class="sign-card">
+                    <div class="sign-icon">📉</div>
+                    <h4>SOIL EROSION</h4>
+                    <p>Channels or washouts in landscaping below downspouts</p>
+                </div>
+                <div class="sign-card">
+                    <div class="sign-icon">🔊</div>
+                    <h4>STRANGE SOUNDS</h4>
+                    <p>Gurgling or slow drainage during rain</p>
+                </div>
+                <div class="sign-card">
+                    <div class="sign-icon">💥</div>
+                    <h4>VISIBLE DAMAGE</h4>
+                    <p>Crushed, separated, or hanging downspout sections</p>
+                </div>
+                <div class="sign-card">
+                    <div class="sign-icon">🌿</div>
+                    <h4>PLANTS GROWING</h4>
+                    <p>Debris buildup visible or plants growing from seams</p>
+                </div>
+                <div class="sign-card">
+                    <div class="sign-icon">🧱</div>
+                    <h4>STAINING</h4>
+                    <p>Mineral deposits or staining on siding near downspouts</p>
+                </div>
+                <div class="sign-card">
+                    <div class="sign-icon">💧</div>
+                    <h4>BASEMENT MOISTURE</h4>
+                    <p>Damp basement walls or floor after rain</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing-section">
+        <div class="content-section">
+            <div class="section-label">Investment</div>
+            <h2 class="section-title">DOWNSPOUT SERVICE PRICING</h2>
+            <p class="pricing-intro">Pricing varies based on the scope of work. Here are typical ranges for common downspout services:</p>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>REPAIRS & EXTENSIONS</h3>
+                    <div class="price">$75-200</div>
+                    <div class="note">per downspout</div>
+                    <ul>
+                        <li>Reattach loose sections</li>
+                        <li>Replace damaged elbows</li>
+                        <li>Add basic extensions</li>
+                        <li>Clear clogs</li>
+                    </ul>
+                </div>
+                <div class="pricing-card">
+                    <h3>NEW INSTALLATION</h3>
+                    <div class="price">$150-350</div>
+                    <div class="note">per downspout</div>
+                    <ul>
+                        <li>Full downspout install</li>
+                        <li>Gutter connection</li>
+                        <li>Proper sizing</li>
+                        <li>Color matching</li>
+                    </ul>
+                </div>
+                <div class="pricing-card">
+                    <h3>UNDERGROUND DRAINAGE</h3>
+                    <div class="price">$400-1,200</div>
+                    <div class="note">per run</div>
+                    <ul>
+                        <li>Trenching & burial</li>
+                        <li>PVC piping</li>
+                        <li>Discharge point</li>
+                        <li>Landscape restoration</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="content-section">
+            <div class="section-label">Common Questions</div>
+            <h2 class="section-title">DOWNSPOUT FAQ</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>How far should downspouts extend from my foundation?</h4>
+                    <p>We recommend at least 4-6 feet for above-ground extensions, and 10+ feet for underground drainage. The goal is to discharge water where it won't flow back toward your foundation.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>How many downspouts do I need?</h4>
+                    <p>Generally, one downspout for every 20-30 feet of gutter run. Large roof sections or areas with heavy water flow may need additional downspouts.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Can you match my existing downspout color?</h4>
+                    <p>Yes. We carry downspouts in all standard colors and can match most existing systems. For unusual colors, we can special order.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>What size downspouts are best?</h4>
+                    <p>Standard 2x3" rectangular or 3" round downspouts work for most homes. Larger 3x4" downspouts are recommended for bigger roof areas or high-rainfall regions.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Will underground drainage freeze in winter?</h4>
+                    <p>Properly installed underground drainage is buried below the frost line and sloped to drain completely, preventing freeze issues in most cases.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Can you connect to my existing underground drain?</h4>
+                    <p>Usually, yes. We can tie into existing drainage systems if they're in good condition. We'll camera-inspect if needed to check condition.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Services -->
+    <section class="related-services">
+        <div class="section-label" style="text-align: center;">More Services</div>
+        <h2 class="section-title" style="text-align: center;">RELATED SERVICES</h2>
+        <div class="related-grid">
+            <a href="gutter-installation.html" class="related-card">
+                <h3>GUTTER INSTALLATION</h3>
+                <p>New seamless gutters with properly sized and placed downspouts.</p>
+                <span class="link">Learn More →</span>
+            </a>
+            <a href="gutter-repair.html" class="related-card">
+                <h3>GUTTER REPAIR</h3>
+                <p>Fix gutter issues that may be affecting your downspout performance.</p>
+                <span class="link">Learn More →</span>
+            </a>
+            <a href="gutter-cleaning.html" class="related-card">
+                <h3>GUTTER CLEANING</h3>
+                <p>Regular cleaning includes downspout flushing to prevent clogs.</p>
+                <span class="link">Learn More →</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <h2>PROTECT YOUR FOUNDATION</h2>
+        <p>Get a free assessment of your downspout drainage and recommendations for improvement.</p>
+        <div class="cta-buttons">
+            <a href="/#contact" class="btn-primary">Get Free Estimate</a>
+            <a href="tel:4015551234" class="btn-secondary">Call (401) 555-1234</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <a href="/" class="logo">
+            <div class="logo-icon">Q</div>
+            QUICK GUTTERS
+        </a>
+        <div class="footer-links">
+            <a href="gutter-installation.html">Installation</a>
+            <a href="gutter-repair.html">Repair</a>
+            <a href="gutter-cleaning.html">Cleaning</a>
+            <a href="gutter-guards.html">Gutter Guards</a>
+            <a href="downspout-services.html">Downspouts</a>
+            <a href="/#contact">Contact</a>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Quick Gutters. All rights reserved. Licensed & Insured. Providence, RI.</p>
+        </div>
+    </footer>
+</body>
+</html>
