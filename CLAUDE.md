@@ -9,25 +9,34 @@ Quick Gutters is a static HTML/CSS/JavaScript website for a gutter services comp
 ## Architecture
 
 **Single-Page + Service Pages Model:**
-- `index.html` - Homepage with shared global styles, CSS variables, animations (rain drops), and contact form logic
-- `services/*.html` - Five service detail pages (installation, repair, cleaning, guards, downspouts) that mirror the homepage structure
+- `index.html` (~1760 lines) - Feature-rich homepage with all shared global styles, CSS variables, animations, and contact form logic
+- `services/*.html` (~1000-1300 lines each) - Five service detail pages (installation, repair, cleaning, guards, downspouts) with simpler structure than homepage
+
+**Key Architectural Differences:**
+- Homepage: Full interactive experience with rain animation (120 droplets), custom cursor, parallax scrolling, stats counter, testimonial carousel, before/after slider, gallery modal, and comprehensive form validation
+- Service pages: Simplified versions with basic navigation, hero section, benefits list, and CTA - no custom cursor or complex animations
+- Each page is fully self-contained with inline CSS and JavaScript (no external stylesheets or JS files)
 
 **Design System:**
 - CSS variables defined in `:root` provide consistent "rainy-night" palette (midnight, steel, rain, copper, silver)
+- Homepage uses: `--midnight: #050b16`, `--steel: #142840`, `--rain: #4a90b8`, `--copper: #ffb36b`
+- Service pages use slightly different shades: `--midnight: #0a1628`, `--steel: #1e3a5f`, `--copper: #b87333`
 - Google Fonts: Bebas Neue (headings) + Source Sans 3 (body)
-- Rain animation background created with JavaScript-generated droplets and CSS keyframes
+- Glassmorphism effects: `backdrop-filter: blur(18px)` with semi-transparent backgrounds
 - 4-space indentation, semantic HTML elements preferred
 
 **JavaScript Architecture:**
 - All functionality lives in inline `<script>` tags at end of HTML files
 - Vanilla JavaScript (no frameworks or dependencies)
-- Key features: rain animation generator, parallax scrolling, form validation, scroll reveals, testimonial carousel, before/after slider, gallery modal, mobile menu
+- Homepage features (index.html): page loader, rain animation generator (120 droplets), custom cursor tracking, parallax scrolling, stats counter (Intersection Observer), form validation, testimonial carousel (auto-rotation), before/after slider, gallery modal, mobile menu, scroll reveals
+- Service pages: Mobile menu toggle only
 - Custom cursor implementation with ripple effects on interactive elements
 - Intersection Observer API for scroll-triggered animations
 - Stats counter animation that runs once when scrolled into view
 
 **Contact Form:**
-- Client-side validation with real-time feedback (validators object in index.html:1654)
+- Client-side validation with real-time feedback (validators object in index.html:1663)
+- Validation rules: name (≥2 chars), phone (≥7 digits), email (optional but validated), service (required), message (≥10 chars)
 - Toast notifications for success/error states
 - Currently prevents default submit and shows toast (placeholder behavior)
 - Ready to be wired to Netlify Forms, Formspree, or EmailJS per README deployment instructions
@@ -85,9 +94,10 @@ Optional updates:
 ## File Organization
 
 - Keep static assets (images, logos) with relative paths next to pages that use them
-- New service pages should be added to `services/` directory and mirror `index.html` structure
-- Global styles, CSS variables, and shared animations live in `index.html` `<style>` block
-- Service pages replicate core styling but may customize hero sections
+- New service pages should be added to `services/` directory
+- When creating new service pages, use existing service pages as templates (NOT index.html) since they have simpler structure
+- Global styles and CSS variables are duplicated in each HTML file's `<style>` block - changes must be propagated manually
+- Service pages have their own simplified navigation and styling - they don't inherit from homepage
 
 ## Interactive Features Implementation
 
@@ -125,11 +135,35 @@ Optional updates:
 
 ## Deployment Notes
 
-- Netlify/Vercel read directly from this folder - no build step
+- Netlify/Vercel read directly from this folder - no build step (Vercel config already exists in `.vercel/project.json`)
 - Keep filenames lowercase without spaces for predictable URLs
 - Forms can be upgraded to live submission via Netlify Forms (`netlify` attribute) or Formspree endpoint
 - Free SSL included on modern hosts; enable Let's Encrypt for traditional hosting
 - Optimize images to ≤500 KB before uploading
+
+## Common Modifications
+
+**Adding a new service page:**
+1. Copy an existing service page from `services/` directory (NOT index.html)
+2. Update `<title>`, meta description, hero text, and benefits list
+3. Update navigation links to match other service pages
+4. Add link to new page in navigation of all other pages
+
+**Updating contact information globally:**
+1. Use find/replace across ALL HTML files (index.html + services/*.html)
+2. Replace: `(401) 555-1234`, `4015551234`, `info@quickguttersri.com`
+3. Search for approximately 6 occurrences per file (nav, hero, footer, etc.)
+
+**Modifying colors/theme:**
+1. Update CSS variables in `:root` of each HTML file separately
+2. Homepage and service pages use slightly different color values
+3. Test glassmorphism effects after color changes (backdrop-filter compatibility)
+
+**Editing JavaScript features:**
+- Homepage JavaScript lives at bottom of index.html (lines ~1400-1762)
+- Service pages have minimal JavaScript (mobile menu only, ~50 lines)
+- Rain animation: modify droplet count (currently 120) or intensity in createRainDrops()
+- Form validation: adjust validators object at index.html:1663
 
 ## Commit Style
 
