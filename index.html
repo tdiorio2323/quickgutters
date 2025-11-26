@@ -443,30 +443,37 @@
             min-height: 320px;
         }
 
-        .hero-visual .orb {
-            width: clamp(260px, 50vw, 420px);
-            aspect-ratio: 1;
-            border-radius: 50%;
-            background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.2), transparent 60%), rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            backdrop-filter: blur(20px);
+        .hero-visual .hero-image {
+            width: clamp(320px, 55vw, 520px);
+            height: auto;
+            border-radius: 16px;
             position: relative;
             margin: 0 auto;
-            animation: pulseOrb 6s ease-in-out infinite;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+            animation: floatImage 6s ease-in-out infinite;
         }
 
-        @keyframes pulseOrb {
-            0%, 100% { transform: scale(0.98); }
-            50% { transform: scale(1.02); }
-        }
-
-        .hero-visual .orb::after {
+        .hero-visual .hero-image::before {
             content: '';
             position: absolute;
-            inset: 15%;
-            border-radius: 50%;
-            border: 1px dashed rgba(255,255,255,0.4);
-            animation: rotateShape 12s linear infinite;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 179, 107, 0.15), rgba(74, 144, 184, 0.15));
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-visual .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 16px;
+        }
+
+        @keyframes floatImage {
+            0%, 100% { transform: translateY(-8px); }
+            50% { transform: translateY(8px); }
         }
 
         @keyframes rotateShape {
@@ -1122,7 +1129,9 @@
                 </div>
             </div>
             <div class="hero-visual js-reveal" data-parallax="0.12">
-                <div class="orb"></div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1714464025585-3ec6a5f6f3ba?auto=format&fit=crop&w=1000&q=80" alt="Modern homes with professional roofline and gutter systems">
+                </div>
             </div>
         </section>
 

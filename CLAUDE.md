@@ -18,8 +18,18 @@ Quick Gutters is a static HTML/CSS/JavaScript website for a gutter services comp
 - Rain animation background created with JavaScript-generated droplets and CSS keyframes
 - 4-space indentation, semantic HTML elements preferred
 
+**JavaScript Architecture:**
+- All functionality lives in inline `<script>` tags at end of HTML files
+- Vanilla JavaScript (no frameworks or dependencies)
+- Key features: rain animation generator, parallax scrolling, form validation, scroll reveals, testimonial carousel, before/after slider, gallery modal, mobile menu
+- Custom cursor implementation with ripple effects on interactive elements
+- Intersection Observer API for scroll-triggered animations
+- Stats counter animation that runs once when scrolled into view
+
 **Contact Form:**
-- Currently shows alert on submit (placeholder behavior)
+- Client-side validation with real-time feedback (validators object in index.html:1654)
+- Toast notifications for success/error states
+- Currently prevents default submit and shows toast (placeholder behavior)
 - Ready to be wired to Netlify Forms, Formspree, or EmailJS per README deployment instructions
 
 ## Development Commands
@@ -44,9 +54,19 @@ npx htmlhint index.html services/**/*.html
 
 **Testing Checklist:**
 - Smoke test all pages in Chrome and Safari
-- Verify navigation anchors work
-- Confirm animations play smoothly
-- Test contact form alert behavior
+- Test mobile menu toggle (hamburger icon)
+- Verify navigation anchors and smooth scrolling work
+- Test all interactive JavaScript features:
+  - Rain animation renders and varies in intensity
+  - Parallax scrolling on hero/sections
+  - Stats counter animates on first scroll into view
+  - Form validation shows real-time feedback
+  - Testimonial carousel auto-rotates and manual navigation works
+  - Before/after slider responds to drag
+  - Gallery modal opens/closes and displays full images
+  - Service card tilt effect on hover
+  - Scroll reveals fade in elements
+- Test contact form validation (name, phone, email, service, message)
 - Validate HTML with W3C validator for both homepage and all service pages
 
 ## Pre-Deployment Checklist
@@ -69,12 +89,39 @@ Optional updates:
 - Global styles, CSS variables, and shared animations live in `index.html` `<style>` block
 - Service pages replicate core styling but may customize hero sections
 
+## Interactive Features Implementation
+
+**Homepage (index.html) includes:**
+- Page loader with skeleton shimmer effects (hidden once content ready)
+- Custom cursor that follows mouse with smooth interpolation
+- Rain animation with 120 dynamically-generated droplets, variable intensity
+- Parallax scrolling on sections (data-parallax attribute controls speed)
+- Stats counter that animates numbers once when scrolled into view
+- Mobile hamburger menu with slide-in navigation
+- Service cards with 3D tilt effect on hover
+- Testimonial carousel with auto-rotation and dot navigation
+- Before/after image slider with draggable handle
+- Gallery with modal lightbox (click thumbnails to enlarge)
+- Form validation with real-time feedback and toast notifications
+- Ripple button effects on CTAs
+- Scroll-triggered reveals using Intersection Observer
+
+**Key JavaScript Patterns:**
+- Event delegation for performance (where applicable)
+- Throttled scroll/mousemove handlers to avoid jank
+- `requestAnimationFrame` for smooth animations
+- Intersection Observer for lazy-loading effects
+- Dataset attributes for configuration (e.g., `data-scroll`, `data-parallax`, `data-image`)
+
 ## Styling Conventions
 
 - Organize inline CSS by section with comment headers (e.g., `/* Hero */`, `/* Stats */`, `/* Footer */`)
 - Extend existing CSS variables in `:root` rather than hard-coding colors
 - Use descriptive class names: `hero-cta`, `service-card`, `stats-grid`, etc.
 - Maintain semantic HTML: `<section>`, `<article>`, `<button>` over generic `<div>`
+- Accessibility: Include ARIA labels, semantic landmarks, and keyboard navigation support
+- Animations use CSS keyframes with JavaScript triggering class changes
+- Glassmorphism effects use `backdrop-filter: blur()` with semi-transparent backgrounds
 
 ## Deployment Notes
 
